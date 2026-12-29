@@ -577,36 +577,74 @@ const GALLERY_SLUGS = {
   volleyball: 'volleyball'
 };
 
+function addCandidateVariants(candidates, path){
+  if(!path) return;
+  candidates.push(path);
+  try{
+    const encoded = encodeURI(path);
+    if(encoded !== path) candidates.push(encoded);
+  }catch(_e){}
+}
+
 function buildImageCandidates(basePath){
   const match = basePath.match(/^(.*?)(\.[^.]+)$/);
   const stem = match ? match[1] : basePath;
-  const exts = ['.png', '.PNG', '.jpg', '.jpeg', '.JPG', '.JPEG', '.webp', '.WEBP'];
+  const origExt = match ? match[2] : '.jpg';
+  const exts = [origExt, '.png', '.PNG', '.jpg', '.jpeg', '.JPG', '.JPEG', '.webp', '.WEBP'];
   const filePart = stem.replace(/^site\//, '');
   const capFile = filePart.charAt(0).toUpperCase() + filePart.slice(1);
   const candidates = [];
+
+  addCandidateVariants(candidates, basePath);
   for(const ext of exts){
-    candidates.push(`site/${filePart}${ext}`);
-    if(capFile !== filePart) candidates.push(`site/${capFile}${ext}`);
+    addCandidateVariants(candidates, `site/${filePart}${ext}`);
+    if(capFile !== filePart) addCandidateVariants(candidates, `site/${capFile}${ext}`);
   }
   return [...new Set(candidates)];
 }
 
 function attachImageFallback(img, candidates, onReady){
-  const list = Array.isArray(candidates) ? candidates : buildImageCandidates(img.getAttribute('src') || '');
+  const initialSrc = img.getAttribute('src') || '';
+  const list = Array.isArray(candidates) && candidates.length ? [...new Set(candidates)] : buildImageCandidates(initialSrc);
   let idx = 0;
+
+  img.loading = 'eager';
+  img.decoding = 'sync';
   img.dataset.candidates = JSON.stringify(list);
-  img.onload = function(){
-    if(typeof onReady === 'function') onReady(this);
-  };
-  img.onerror = function(){
+  img.dataset.fallbackDone = '0';
+
+  function handleReady(){
+    img.style.opacity = '1';
+    if(typeof onReady === 'function') onReady(img);
+  }
+
+  function tryNext(){
+    if(img.dataset.fallbackDone === '1') return;
     idx += 1;
     if(idx < list.length){
-      this.src = list[idx];
+      const nextSrc = list[idx];
+      if(img.getAttribute('src') !== nextSrc){
+        img.src = nextSrc;
+      } else {
+        tryNext();
+      }
     } else {
-      this.onerror = null;
-      this.style.opacity = '0.35';
+      img.dataset.fallbackDone = '1';
+      img.onerror = null;
+      img.style.opacity = '0.35';
     }
-  };
+  }
+
+  img.onload = handleReady;
+  img.onerror = tryNext;
+
+  if(img.complete){
+    if(img.naturalWidth > 0){
+      handleReady();
+    } else if(list.length > 1){
+      tryNext();
+    }
+  }
 }
 
 function applyOrientationClass(card, img){
@@ -623,9 +661,12 @@ function applyOrientationClass(card, img){
   }
 }
 
-document.querySelectorAll('img[src^="site/"]').forEach((img)=>{
-  attachImageFallback(img);
-});
+function initAllImages(){
+  document.querySelectorAll('img[src^="site/"]').forEach((img)=>{
+    if(img.closest('#gallery-overlay')) return;
+    attachImageFallback(img);
+  });
+}
 
 function openSimpleGallery(category, title, slugOrList){
   document.getElementById('gal-category').textContent = category;
@@ -636,7 +677,7 @@ function openSimpleGallery(category, title, slugOrList){
   const capSlug = slug.charAt(0).toUpperCase() + slug.slice(1);
   const compactSlug = slug.replace(/\s+/g, '');
   const slots = [1, 2, 3, 4].map((n)=>{
-    const candidates = [
+    const rawCandidates = [
       `site/${slug}${n}.jpeg`,
       `site/${slug}${n}.jpg`,
       `site/${slug} ${n}.jpeg`,
@@ -650,15 +691,17 @@ function openSimpleGallery(category, title, slugOrList){
       `site/${slug}${n}.JPG`,
       `site/${slug}${n}.JPEG`
     ];
+    const candidates = [];
+    rawCandidates.forEach((c)=>addCandidateVariants(candidates, c));
     return {
       name: `${slug}${n}`,
       src: candidates[0],
-      candidates
+      candidates: [...new Set(candidates)]
     };
   });
 
   grid.innerHTML = slots.map((slot, i) => `
-    <div id="gal-card-${i}" class="gal-photo is-paysage" style="position:relative;" onclick="openLightbox(this.querySelector('img').src,'${slot.name}')">
+    <div id="gal-card-${i}" class="gal-photo is-paysage" style="position:relative;" onclick="openLightbox(this.querySelector('img').getAttribute('src'),'${slot.name}')">
       <img id="gal-img-${i}" src="${slot.src}" style="width:100%; height:100%; object-fit:cover; display:block;" alt="${slot.name}">
     </div>
   `).join('');
@@ -685,6 +728,7 @@ function openLightbox(src,label){
   if(!src) return;
   const lb=document.getElementById('lightbox');
   const img=lb.querySelector('img');
+  img.dataset.fallbackDone='0';
   img.src=src;
   attachImageFallback(img);
   lb.querySelector('span').textContent=label;
@@ -715,7 +759,7 @@ function buildCarousel(){
       const slot=document.createElement('div'); slot.className='mp-slot';
       const img=document.createElement('img'); img.src=photo.src; img.alt=photo.label;
       attachImageFallback(img);
-      img.onclick=()=>openLightbox(img.src,photo.label);
+      img.onclick=()=>openLightbox(img.getAttribute('src'),photo.label);
       slot.appendChild(img);
       c.appendChild(slot);
     });
@@ -747,7 +791,12 @@ function updateCarouselSpeed(v){mpSpeed=0.3+((v-20)/60)*3.0;}
 window.addEventListener('DOMContentLoaded',()=>{
   const btn=document.getElementById('mp-pause-btn');
   if(btn) btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><polygon points="5 3 19 12 5 21 5 3"/></svg> Lecture';
+  initAllImages();
   buildCarousel();
+});
+
+window.addEventListener('pageshow',()=>{
+  initAllImages();
 });
 
 const cursor=document.getElementById('cursor');
