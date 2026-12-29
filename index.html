@@ -266,20 +266,22 @@ p,h1,h2,h3,span,div{word-wrap:break-word;overflow-wrap:break-word}
   body{cursor:auto}
   section{min-height:auto;overflow-x:hidden}
 
-  /* Accueil & Photographe */
+  /* Accueil : première image visible en entier sans coupure */
   #home{grid-template-columns:1fr;min-height:auto;padding-top:3.4rem}
-  .home-bg{height:58vw;min-height:220px}
-  .home-bg img{min-height:100%}
+  .home-bg{height:auto;min-height:0;background:var(--dark);padding:.75rem 1rem 0;display:flex;align-items:center;justify-content:center}
+  .home-bg img{width:100%;height:auto;max-height:56vh;min-height:0;object-fit:contain;border-radius:4px}
   .home-hero{padding:1.8rem 1.2rem 2.4rem;min-height:auto;background:var(--dark)}
   .hero-title{font-size:clamp(3.1rem,15vw,4.6rem);line-height:.92}
   .hero-rule{margin:1.3rem 0 1.5rem}
   .hero-bottom{gap:1rem;flex-wrap:wrap}
   .hero-slash{font-size:2.6rem}
   .hero-tagline{font-size:1.55rem}
+
+  /* Photographe : titre avant image comme Sports */
   #photographe{grid-template-columns:1fr;min-height:auto}
-  .photo-content{padding:3rem 1.2rem 2rem}
-  .photo-portrait{min-height:auto;height:auto}
-  .photo-portrait img{min-height:0;aspect-ratio:4/5}
+  .photo-content{order:1;padding:3rem 1.2rem 1.5rem}
+  .photo-portrait{order:2;min-height:auto;height:auto;padding:0 1rem 2.5rem}
+  .photo-portrait img{min-height:0;height:auto;aspect-ratio:4/5;border-radius:4px}
 
   /* Titres & sections */
   #photos,#sport-auto,#paysage,#animalier,#portraits,#concepts{padding:3.4rem 1rem}
@@ -289,19 +291,22 @@ p,h1,h2,h3,span,div{word-wrap:break-word;overflow-wrap:break-word}
   .universe-grid{grid-template-columns:1fr;gap:12px}
   .universe-label{font-size:1.05rem;padding:1rem .9rem .8rem}
 
-  /* Sport auto & Sports */
+  /* Sport auto : titre avant photos comme Sports */
   .sa-layout{grid-template-columns:1fr;gap:1.5rem}
+  .sa-layout > div:first-child{order:1}
+  .sa-photos{order:2;grid-template-columns:1fr 1fr;gap:6px}
   .sa-title{white-space:normal;font-size:clamp(2.3rem,11vw,3.4rem)}
   .sa-list{padding-top:.5rem}
   .sa-list li{padding:.85rem 0}
   .sa-num{font-size:1.45rem;min-width:38px}
-  .sa-photos{grid-template-columns:1fr 1fr;gap:6px}
+
+  /* Sports */
   #sports{grid-template-columns:1fr;min-height:auto;gap:0}
-  .sports-images{grid-template-columns:1fr 1fr;padding:1rem 1rem 0;gap:6px;align-items:start}
+  .sports-content{order:1;padding:3rem 1.2rem 1rem}
+  .sports-images{order:2;grid-template-columns:1fr 1fr;padding:0 1rem 2.5rem;gap:6px;align-items:start}
   .sports-stack{grid-column:1 / span 2;gap:6px;height:auto}
   .sports-stack img{flex:none;aspect-ratio:16/10}
   .sports-images > img.sports-img-portrait{height:auto;aspect-ratio:3/4}
-  .sports-content{padding:2.2rem 1.2rem 2.8rem}
   .sport-num{font-size:1.35rem;min-width:34px}
 
   /* Grilles photos */
@@ -369,7 +374,7 @@ p,h1,h2,h3,span,div{word-wrap:break-word;overflow-wrap:break-word}
 <!-- HOME -->
 <section id="home">
   <div class="home-bg">
-    <img src="site/Accueil.jpg" alt="Accueil" style="width:100%;height:100%;object-fit:cover;min-height:100vh">
+    <img src="site/Accueil.jpg" alt="Accueil">
   </div>
   <div class="home-hero">
     <h1 class="hero-title" contenteditable="true">Mon<br>Portfolio</h1>
