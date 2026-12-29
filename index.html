@@ -256,42 +256,89 @@ p,h1,h2,h3,span,div{word-wrap:break-word;overflow-wrap:break-word}
 
 @media (max-width:700px){
   .cursor,.cursor-ring{display:none!important}
-  nav{padding:.8rem 1rem;gap:.5rem}
-  .nav-brand{font-size:.75rem}
-  .nav-links{display:none;position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(22,22,20,.98);flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;z-index:99;list-style:none}
+  nav{padding:.75rem .9rem;gap:.5rem}
+  .nav-brand{font-size:.78rem;max-width:66vw}
+  .nav-links{display:none;position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(22,22,20,.98);flex-direction:column;align-items:center;justify-content:center;gap:2rem;z-index:99;list-style:none}
   .nav-links.open{display:flex}
   .nav-links a{font-size:1.2rem;letter-spacing:.2em}
   .nav-logo-ph{display:none}
   .nav-hamburger{display:flex;margin-left:auto}
   body{cursor:auto}
-  section{overflow-x:hidden}
-  #home{grid-template-columns:1fr;min-height:100vh}
-  .home-bg{height:50vw;min-height:200px}
-  .home-hero{padding:2rem 1.2rem 2.5rem;min-height:auto;background:var(--dark)}
-  .hero-title{font-size:clamp(2.8rem,14vw,4.5rem);line-height:.9}
+  section{min-height:auto;overflow-x:hidden}
+
+  /* Accueil & Photographe */
+  #home{grid-template-columns:1fr;min-height:auto;padding-top:3.4rem}
+  .home-bg{height:58vw;min-height:220px}
+  .home-bg img{min-height:100%}
+  .home-hero{padding:1.8rem 1.2rem 2.4rem;min-height:auto;background:var(--dark)}
+  .hero-title{font-size:clamp(3.1rem,15vw,4.6rem);line-height:.92}
+  .hero-rule{margin:1.3rem 0 1.5rem}
+  .hero-bottom{gap:1rem;flex-wrap:wrap}
+  .hero-slash{font-size:2.6rem}
+  .hero-tagline{font-size:1.55rem}
   #photographe{grid-template-columns:1fr;min-height:auto}
   .photo-content{padding:3rem 1.2rem 2rem}
-  .section-title{font-size:clamp(2.2rem,10vw,3.5rem)}
-  .universe-grid{grid-template-columns:1fr;gap:10px}
+  .photo-portrait{min-height:auto;height:auto}
+  .photo-portrait img{min-height:0;aspect-ratio:4/5}
+
+  /* Titres & sections */
+  #photos,#sport-auto,#paysage,#animalier,#portraits,#concepts{padding:3.4rem 1rem}
+  .universe-header{margin-bottom:2rem}
+  .section-title{font-size:clamp(2.3rem,11vw,3.4rem);margin-bottom:1.8rem}
+  .about-text{font-size:1.05rem;line-height:1.7}
+  .universe-grid{grid-template-columns:1fr;gap:12px}
+  .universe-label{font-size:1.05rem;padding:1rem .9rem .8rem}
+
+  /* Sport auto & Sports */
   .sa-layout{grid-template-columns:1fr;gap:1.5rem}
-  .sa-title{white-space:normal;font-size:clamp(2.2rem,10vw,3.5rem)}
-  .sa-photos{grid-template-columns:repeat(2,1fr)}
-  #sports{grid-template-columns:1fr;min-height:auto}
-  .sports-images{grid-template-columns:1fr 1fr;padding:1rem}
-  .sports-stack{grid-column:1 / span 2}
-  .sports-content{padding:2.5rem 1.2rem}
-  .concepts-grid,.grid-4-portrait,.grid-4-paysage{grid-template-columns:1fr 1fr;gap:2px}
-  #obturation{padding:2.5rem 1rem;min-height:auto}
-  .obturation-header{grid-template-columns:1fr;gap:1.2rem}
-  .shutter-grid{grid-template-columns:1fr}
-  #meilleures-photos{padding:2.5rem 0 2rem;min-height:auto}
-  .mp-slot{width:65vw;height:44vw}
+  .sa-title{white-space:normal;font-size:clamp(2.3rem,11vw,3.4rem)}
+  .sa-list{padding-top:.5rem}
+  .sa-list li{padding:.85rem 0}
+  .sa-num{font-size:1.45rem;min-width:38px}
+  .sa-photos{grid-template-columns:1fr 1fr;gap:6px}
+  #sports{grid-template-columns:1fr;min-height:auto;gap:0}
+  .sports-images{grid-template-columns:1fr 1fr;padding:1rem 1rem 0;gap:6px;align-items:start}
+  .sports-stack{grid-column:1 / span 2;gap:6px;height:auto}
+  .sports-stack img{flex:none;aspect-ratio:16/10}
+  .sports-images > img.sports-img-portrait{height:auto;aspect-ratio:3/4}
+  .sports-content{padding:2.2rem 1.2rem 2.8rem}
+  .sport-num{font-size:1.35rem;min-width:34px}
+
+  /* Grilles photos */
+  .concepts-grid,.grid-4-portrait,.grid-4-paysage{grid-template-columns:1fr 1fr;gap:8px;margin-top:1.5rem}
+  .concepts-grid img{grid-column:auto!important;grid-row:auto!important;aspect-ratio:4/3}
+
+  /* Obturation */
+  #obturation{padding:3rem 1rem;min-height:auto}
+  .obturation-header{grid-template-columns:1fr;gap:1rem;margin-bottom:1.8rem}
+  .shutter-grid{grid-template-columns:1fr;gap:8px}
+  .shutter-label{font-size:.95rem;bottom:.6rem;padding:.35rem}
+
+  /* Carrousel */
+  #meilleures-photos{padding:3rem 0 2.4rem;min-height:auto}
+  .mp-header{padding:0 1rem;margin-bottom:1.5rem}
+  .mp-slot{width:76vw;height:50vw}
+  .mp-controls{padding:1.2rem 1rem 0;flex-wrap:wrap;gap:.75rem}
+  .mp-speed-slider{width:96px}
+
+  /* Contact & confiance */
   #contact{grid-template-columns:1fr;min-height:auto}
-  .contact-content{padding:2.5rem 1.2rem}
-  .contact-photo{display:flex;padding:1.5rem 1.2rem 3rem;gap:2rem}
-  .trust-logos-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contact-content{padding:3rem 1.2rem 1.5rem}
+  .merci-title{font-size:clamp(3.2rem,15vw,4.8rem);margin-bottom:1.6rem}
+  .contact-item{font-size:.86rem;align-items:flex-start}
+  .contact-item a{word-break:break-all}
+  .contact-photo{display:flex;padding:1.2rem 1.2rem 2.8rem;gap:1.6rem}
+  .contact-photo > img{max-width:58%;max-height:220px}
+  .trust-section{margin-top:1rem;padding-top:1.3rem}
+  .trust-label{font-size:.92rem;letter-spacing:.22em}
+  .trust-logos-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+  .trust-logos-grid img{height:64px}
+
+  /* Panneau galerie */
   .gal-panel{width:100vw}
-  .gal-photos-row{grid-template-columns:1fr 1fr}
+  .gal-inner{padding:2rem 1.1rem 3rem}
+  .gal-title{font-size:2.4rem}
+  .gal-photos-row{grid-template-columns:1fr 1fr;gap:8px}
 }
 </style>
 </head>
